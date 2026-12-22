@@ -47,14 +47,42 @@
     <h2 id="newsletter-heading">Newsletter</h2>
     <p>New writing, news and ideas, straight to your inbox.</p>
   </div>
-  <form action="https://app.kit.com/forms/10368691/subscriptions" class="seva-form formkit-form" method="post" data-sv-form="10368691" data-uid="8287103342" data-format="inline" data-version="5" data-options="{&quot;settings&quot;:{&quot;after_subscribe&quot;:{&quot;action&quot;:&quot;message&quot;,&quot;success_message&quot;:&quot;Success! Now check your email to confirm your subscription.&quot;,&quot;redirect_url&quot;:&quot;&quot;}}}" aria-label="Newsletter signup">
-    <ul class="formkit-alert formkit-alert-error" data-element="errors" data-group="alert"></ul>
+  <form action="https://app.kit.com/forms/10368691/subscriptions" method="post" target="kit_target" data-success="Success! Now check your email to confirm your subscription." aria-label="Newsletter signup">
     <label>Email address
       <input type="email" name="email_address" autocomplete="email" maxlength="254" required>
     </label>
-    <button type="submit" class="btn" data-element="submit">Subscribe</button>
+    <button type="submit" class="btn">Subscribe</button>
+    <small class="form-status" role="status" aria-live="polite"></small>
   </form>
 </section>
 <footer><a class="brand" href="index.html" aria-label="Chu home"><img src="assets/chu.svg" alt="">CHU</a><small>© Anh Kiet Chu</small><a href="#top">Back to top ↑</a></footer>
+<iframe name="kit_target" hidden></iframe>
+<script>
+(() => {
+  const frame = document.querySelector('iframe[name="kit_target"]');
+  document.querySelectorAll('form[target="kit_target"]').forEach(form => {
+    const btn = form.querySelector('button[type="submit"]');
+    const status = form.querySelector('.form-status');
+    const idle = btn.textContent;
+    let pending = false;
+    const done = () => {
+      if (!pending) return;
+      pending = false;
+      btn.disabled = false;
+      btn.textContent = idle;
+      status.textContent = form.dataset.success;
+      form.reset();
+    };
+    frame.addEventListener('load', done);
+    form.addEventListener('submit', () => {
+      pending = true;
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      status.textContent = '';
+      setTimeout(done, 2500);
+    });
+  });
+})();
+</script>
 </body>
 </html>
