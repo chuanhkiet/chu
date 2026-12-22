@@ -34,7 +34,6 @@ for (const link of document.querySelectorAll('.email')) {
 for (const link of document.querySelectorAll('[data-discord]')) link.href = profiles.Discord
 
 for (const form of document.forms) {
-  form.action = 'https://formsubmit.co/' + email
   const submit = form.querySelector('button')
   const initialLabel = submit.textContent
   form.addEventListener('submit', () => {
