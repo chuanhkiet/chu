@@ -60,19 +60,26 @@ window.addEventListener('submit', event => {
   form.querySelector('[data-element="errors"]').replaceChildren(message)
 })
 
-// Notify the owner only after Kit displays its inline signup confirmation.
+// Kit sends the accepted address before it replaces the form fields.
 const newsletter = document.querySelector('.newsletter form')
 if (newsletter) {
   const emailInput = newsletter.querySelector('[name="email_address"]')
-  let submittedEmail
-  newsletter.addEventListener('submit', () => {
-    submittedEmail = emailInput.value.trim()
-  }, true)
-
+  let sent = false
   const confirmation = new MutationObserver(() => {
-    if (!submittedEmail || !newsletter.querySelector('[data-element="success"]')) return
+    if (newsletter.querySelector('[data-element="success"]')) {
+      sendOnce(emailInput.value)
+    }
+  })
+
+  function sendOnce(address) {
+    if (sent || !address?.trim()) return
+    sent = true
     confirmation.disconnect()
-    notifyNewsletter(submittedEmail)
+    notifyNewsletter(address.trim())
+  }
+
+  newsletter.addEventListener('ckjs:submission:complete', event => {
+    sendOnce(event.detail?.email_address || emailInput.value)
   })
   confirmation.observe(newsletter, { childList: true, subtree: true })
 }
