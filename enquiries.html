@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="theme-color" content="#f6f5f1">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Enquiries — Anh Kiet Chu</title>
+  <link rel="icon" href="assets/chu.svg">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="links.js"></script>
+  <script defer src="main.js"></script>
+</head>
+<body id="top">
+<header>
+  <a class="brand" href="index.html" aria-label="Chu home"><img src="assets/chu.svg" alt="">CHU</a>
+  <button class="toggle" aria-controls="pages" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+  <nav id="pages"><a href="index.html">Home</a><a href="about.html">About</a><a href="companies.html">Companies &amp; Work</a><a href="connect.html">Connect</a><a href="community.html">Community</a></nav>
+  <div class="tools">
+    <button type="button" class="theme" role="switch" aria-label="Light theme" aria-checked="true">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <a class="btn" href="enquiries.html">Enquiries <span aria-hidden="true" class="arrow">→</span></a>
+  </div>
+</header>
+<main>
+
+<section class="contact">
+  <div>
+    <h1>Enquiries</h1>
+    <p>For business proposals, collaborations and community questions, send me a message or email me directly.</p>
+    <a class="email" href="mailto:workchuanhkiet@gmail.com">workchuanhkiet@gmail.com</a>
+  </div>
+  <form action="https://formsubmit.co/workchuanhkiet@gmail.com" method="post">
+    <input type="hidden" name="_subject" value="New enquiry — Anh Kiet Chu">
+    <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
+    <label>Your name<input name="name" autocomplete="name" required maxlength="120" pattern=".*\S.*"></label>
+    <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+    <label>Enquiry type<select name="topic" required>
+      <option value="">Choose a topic</option><option>Business proposal</option><option>Collaboration</option><option>Community membership</option><option>Other</option>
+    </select></label>
+    <label>Message<textarea name="message" rows="6" required maxlength="5000"></textarea></label>
+    <button type="submit" class="btn">Send enquiry →</button>
+    <small>FormSubmit forwards your message and contact details to my inbox.</small>
+  </form>
+</section>
+
+</main>
+<section class="newsletter" aria-labelledby="newsletter-heading">
+  <div>
+    <h2 id="newsletter-heading">Newsletter</h2>
+    <p>New writing, news and ideas, straight to your inbox.</p>
+  </div>
+  <form action="https://formsubmit.co/workchuanhkiet@gmail.com" method="post" aria-label="Newsletter signup">
+    <input type="hidden" name="_subject" value="Newsletter subscription request">
+    <input type="text" name="_honey" autocomplete="off" tabindex="-1" hidden>
+    <label>Email address
+      <input type="email" name="email" autocomplete="email" maxlength="254" required>
+    </label>
+    <button type="submit" class="btn">Subscribe</button>
+  </form>
+</section>
+<footer><a class="brand" href="index.html" aria-label="Chu home"><img src="assets/chu.svg" alt="">CHU</a><small>© Anh Kiet Chu</small><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
