@@ -33,19 +33,6 @@ for (const link of document.querySelectorAll('.email')) {
 }
 for (const link of document.querySelectorAll('[data-discord]')) link.href = profiles.Discord
 
-for (const form of document.forms) {
-  const submit = form.querySelector('button')
-  const initialLabel = submit.textContent
-  form.addEventListener('submit', () => {
-    submit.disabled = true
-    submit.textContent = 'Sending…'
-  })
-  window.addEventListener('pageshow', () => {
-    submit.disabled = false
-    submit.textContent = initialLabel
-  })
-}
-
 // Reveal each item once, leaving initially visible and deep-linked content ready.
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const observer = new IntersectionObserver(entries => {
@@ -62,3 +49,13 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
     }
   }
 }
+
+// Kit stops propagation when it handles a submission.
+window.addEventListener('submit', event => {
+  const form = event.target
+  if (!form.matches('.formkit-form') || event.defaultPrevented) return
+  event.preventDefault()
+  const message = document.createElement('li')
+  message.textContent = 'The form could not load. Please refresh the page and try again.'
+  form.querySelector('[data-element="errors"]').replaceChildren(message)
+})

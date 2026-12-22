@@ -276,3 +276,14 @@ header .btn:hover { background: var(--ink); color: var(--paper) }
   .timeline strong { font-size: 20px }
   .timeline img { grid-column: 2; padding-top: 0; height: auto }
 }
+
+.formkit-form [data-element="fields"] { display: contents }
+.formkit-form [data-element="errors"]:empty { display: none }
+.formkit-form [data-element="errors"], .formkit-alert-success {
+  grid-column: 1 / -1;
+  list-style: none;
+  color: var(--ink);
+  padding: .85em 1em;
+  border: var(--line);
+  border-radius: 8px;
+}
