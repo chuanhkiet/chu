@@ -59,3 +59,40 @@ window.addEventListener('submit', event => {
   message.textContent = 'The form could not load. Please refresh the page and try again.'
   form.querySelector('[data-element="errors"]').replaceChildren(message)
 })
+
+// Notify the owner only after Kit displays its inline signup confirmation.
+const newsletter = document.querySelector('.newsletter form')
+if (newsletter) {
+  const emailInput = newsletter.querySelector('[name="email_address"]')
+  let submittedEmail
+  newsletter.addEventListener('submit', () => {
+    submittedEmail = emailInput.value.trim()
+  }, true)
+
+  const confirmation = new MutationObserver(() => {
+    if (!submittedEmail || !newsletter.querySelector('[data-element="success"]')) return
+    confirmation.disconnect()
+    notifyNewsletter(submittedEmail)
+  })
+  confirmation.observe(newsletter, { childList: true, subtree: true })
+}
+
+async function notifyNewsletter(address) {
+  const body = new URLSearchParams({
+    kind: 'newsletter',
+    email: address,
+    id: crypto.randomUUID()
+  })
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const response = await fetch('https://script.google.com/macros/s/AKfycbw67c0WObo89Y4sgopeXbxi809fGPefwJ_Wi7USvBJ9xWtqBAuVQ70i9MhERSMV8kFt/exec', {
+        method: 'POST', body, keepalive: true, signal: AbortSignal.timeout(30000)
+      })
+      if (response.ok && (await response.json()).ok === true) return
+    } catch {
+      // Retry with the same ID in case Google sent the email before timing out.
+    }
+    if (attempt === 1) await new Promise(resolve => setTimeout(resolve, 1500))
+  }
+  console.warn('Newsletter notification could not be confirmed.')
+}
