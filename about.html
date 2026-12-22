@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="theme-color" content="#f6f5f1">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>About — Anh Kiet Chu</title>
+  <link rel="icon" href="assets/chu.svg">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="links.js"></script>
+  <script defer src="timeline.js"></script>
+  <script defer src="main.js"></script>
+</head>
+<body id="top">
+<header>
+  <a class="brand" href="index.html" aria-label="Chu home"><img src="assets/chu.svg" alt="">CHU</a>
+  <button class="toggle" aria-controls="pages" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+  <nav id="pages"><a href="index.html">Home</a><a aria-current="page" href="about.html">About</a><a href="companies.html">Companies &amp; Work</a><a href="connect.html">Connect</a><a href="community.html">Community</a></nav>
+  <div class="tools">
+    <button type="button" class="theme" role="switch" aria-label="Light theme" aria-checked="true">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <a class="btn" href="enquiries.html">Enquiries <span aria-hidden="true" class="arrow">→</span></a>
+  </div>
+</header>
+<main>
+
+<div class="story-grid">
+  <section class="story-hero">
+    <div>
+      <span class="caption">About</span>
+      <h1>My story</h1>
+    </div>
+    <img src="assets/horizon.webp" alt="A long bridge curves across still water towards misty mountains at sunrise.">
+  </section>
+  <section class="story-row">
+    <h2>Business.<br>Investing.<br>Technology.</h2>
+    <div>
+      <p>I’m Anh Kiet Chu. My ambition is to build companies people can depend on and invest in founders who see a better way to do things.</p>
+    </div>
+  </section>
+  <section class="story-row">
+    <h2>What can a small team build?</h2>
+    <div>
+      <p>I’m especially interested in what technology can put within reach of a small team. What could two people build today that took an entire company a decade ago?</p>
+      <p>I’m still learning how to judge which ideas are worth pursuing. I want to get better at it by building small things, listening to the people who use them and being honest about what I get wrong.</p>
+    </div>
+  </section>
+  <div class="story-highlights">
+    <a href="companies.html">
+      <span class="caption">01 &nbsp; / &nbsp; Companies &amp; Work</span>
+      <h3>Explore the industries and ideas I’m studying.</h3>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <a href="connect.html">
+      <span class="caption">02 &nbsp; / &nbsp; Connect</span>
+      <h3>Tell me about something you’re building.</h3>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+  <section aria-labelledby="journey-title">
+    <h2 id="journey-title">My journey</h2>
+    <ol class="timeline"></ol>
+  </section>
+</div>
+<section class="get"><a href="enquiries.html"><h2>Enquiries</h2><span aria-hidden="true" class="arrow">→</span></a><a class="email"></a></section>
+</main>
+<section class="newsletter" aria-labelledby="newsletter-heading">
+  <div>
+    <h2 id="newsletter-heading">Newsletter</h2>
+    <p>New writing, news and ideas, straight to your inbox.</p>
+  </div>
+  <form action="https://formsubmit.co/workchuanhkiet@gmail.com" method="post" aria-label="Newsletter signup">
+    <input type="hidden" name="_subject" value="Newsletter subscription request">
+    <input type="text" name="_honey" autocomplete="off" tabindex="-1" hidden>
+    <label>Email address
+      <input type="email" name="email" autocomplete="email" maxlength="254" required>
+    </label>
+    <button type="submit" class="btn">Subscribe</button>
+  </form>
+</section>
+<footer><a class="brand" href="index.html" aria-label="Chu home"><img src="assets/chu.svg" alt="">CHU</a><small>© Anh Kiet Chu</small><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
