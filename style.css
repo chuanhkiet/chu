@@ -287,3 +287,8 @@ header .btn:hover { background: var(--ink); color: var(--paper) }
   border: var(--line);
   border-radius: 8px;
 }
+
+/* Override the inline background supplied by Kit. */
+.newsletter .formkit-form, .contact .formkit-form {
+  background-color: transparent !important;
+}
